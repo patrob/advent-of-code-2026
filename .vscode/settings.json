@@ -1,0 +1,7 @@
+{
+  // C# file-based apps (dotnet run file.cs) — no .csproj/.sln needed
+  "dotnet.projects.enableFileBasedPrograms": true,
+  "dotnet.projects.enableFileBasedProgramsWhenAmbiguous": true,
+  "dotnet.fileBasedApps.enableAutomaticDiscovery": true,
+  "files.exclude": { "**/bin": true, "**/obj": true }
+}
