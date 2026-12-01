@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Usage: ./run <day>
+set -euo pipefail
+cd "$(dirname "$0")"
+dd=$(printf '%02d' "$((10#${1:?Usage: ./run <day>}))")
+exec dotnet run "day$dd/day$dd.cs"

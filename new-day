@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Usage: ./new-day <day>   -> creates dayNN/dayNN.cs + empty input.txt
+set -euo pipefail
+cd "$(dirname "$0")"
+[[ $# -eq 1 && "$1" =~ ^[0-9]+$ ]] || { echo "Usage: ./new-day <day>"; exit 1; }
+n=$((10#$1)); dd=$(printf '%02d' "$n"); dir="day$dd"
+[[ -e "$dir" ]] && { echo "$dir already exists"; exit 1; }
+mkdir "$dir"
+sed -e "s/__DAY__/$dd/g" -e "s/__DAYNUM__/$n/g" -e "s/__DIR__/$dir/g" scripts/template.cs > "$dir/$dir.cs"
+touch "$dir/input.txt"
+echo "🎄 Created $dir/$dir.cs — paste example into it, input into $dir/input.txt"
+echo "🚀 ./run $n"
